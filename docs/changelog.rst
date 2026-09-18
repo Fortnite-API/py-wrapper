@@ -18,6 +18,10 @@ New Features
 ~~~~~~~~~~~~
 - Added :meth:`fortnite_api.Client.close` and :meth:`fortnite_api.SyncClient.close` methods to close the client's HTTP session when not using a context manager.
 
+Bug Fixes
+~~~~~~~~~
+- Add missing api key check for :meth:`fortnite_api.SyncClient.fetch_br_stats`.
+
 Miscellaneous
 ~~~~~~~~~~~~~
 - Added official support for Python 3.15.

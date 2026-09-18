@@ -1622,6 +1622,9 @@ class SyncClient:
         time_window: TimeWindow = TimeWindow.LIFETIME,
         image: StatsImageType = StatsImageType.NONE,
     ) -> BrPlayerStats[SyncHTTPClient]:
+        if self.http.token is None:
+            raise MissingAPIKey("An API key is required to fetch player stats.")
+
         if name is not None and account_id is not None:
             raise ValueError("You cannot pass both a name and an ID to fetch stats.")
 
