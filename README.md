@@ -94,11 +94,11 @@ import fortnite_api
 
 
 def main() -> None:
-    client = fortnite_api.SyncClient()
-    all_cosmetics: fortnite_api.CosmeticsAll = client.fetch_cosmetics_all()
+    with fortnite_api.SyncClient() as client:
+        all_cosmetics: fortnite_api.CosmeticsAll = client.fetch_cosmetics_all()
 
-    for br_cosmetic in all_cosmetics.br:
-        print(br_cosmetic.name)
+        for br_cosmetic in all_cosmetics.br:
+            print(br_cosmetic.name)
 
 
 if __name__ == "__main__":
