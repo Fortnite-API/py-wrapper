@@ -51,10 +51,12 @@ For most endpoints, you do not need an API key. However, some endpoints, such as
 import asyncio
 import fortnite_api
 
+
 async def main():
     async with fortnite_api.Client(api_key="your_api_key") as client:
         stats = await client.fetch_br_stats(name='some_username')
         print(stats)
+
 
 if __name__ == "__main__":
     asyncio.run(main())
@@ -72,12 +74,14 @@ You can generate an API key on <https://dash.fortnite-api.com/account> by loggin
 import asyncio
 import fortnite_api
 
+
 async def main() -> None:
     async with fortnite_api.Client() as client:
         all_cosmetics: fortnite_api.CosmeticsAll = await client.fetch_cosmetics_all()
 
         for br_cosmetic in all_cosmetics.br:
             print(br_cosmetic.name)
+
 
 if __name__ == "__main__":
     asyncio.run(main())
@@ -88,12 +92,14 @@ if __name__ == "__main__":
 ```python
 import fortnite_api
 
+
 def main() -> None:
     client = fortnite_api.SyncClient()
     all_cosmetics: fortnite_api.CosmeticsAll = client.fetch_cosmetics_all()
 
     for br_cosmetic in all_cosmetics.br:
         print(br_cosmetic.name)
+
 
 if __name__ == "__main__":
     main()

@@ -1,7 +1,7 @@
 # Black formatter pre commit hook
 repos:
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.14.3
+    rev: v0.16.8
     hooks:
       # Run the linter.
       - id: ruff-check
@@ -9,6 +9,6 @@ repos:
       # Run the formatter.
       - id: ruff-format
   - repo: https://github.com/RobertCraigie/pyright-python
-    rev: v1.1.407
+    rev: v1.1.414
     hooks:
     - id: pyright
