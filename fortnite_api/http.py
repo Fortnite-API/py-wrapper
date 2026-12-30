@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import abc
 import asyncio
+import datetime
 import logging
 import sys
 import time
@@ -86,6 +87,14 @@ class Route:
     def key(self) -> str:
         """:class:`str`: The key for the route. This is a unique identifier for the route used for ratelimit management."""
         return f'{self.method}:{self.path}'
+
+
+def _stats_time(value: datetime.date | str | int) -> str:
+    if isinstance(value, datetime.datetime):
+        if value.tzinfo is None:
+            value = value.replace(tzinfo=datetime.UTC)
+        return str(int(value.timestamp()))
+    return str(value)
 
 
 class HTTPMixin(abc.ABC):
@@ -343,6 +352,37 @@ class HTTPMixin(abc.ABC):
         params: dict[str, str] = {'timeWindow': time_window, 'image': image}
 
         return self.request(r, params=params)
+
+    def beta_get_br_stats_v3(
+        self,
+        *,
+        name: str | None,
+        account_id: str | None,
+        account_type: str,
+        time_window: str,
+        start_time: datetime.date | str | int | None,
+        end_time: datetime.date | str | int | None,
+        include_calculated: bool,
+    ) -> Any:
+        if self.token is None:
+            raise MissingAPIKey("An API key is required to fetch player stats.")
+        if (name is None) == (account_id is None):
+            raise ValueError("Pass exactly one of name and account_id.")
+
+        params = {'timeWindow': time_window, 'includeCalculated': str(include_calculated).lower()}
+        if time_window == 'custom':
+            if start_time is None or end_time is None:
+                raise ValueError("Custom ranges require both start_time and end_time.")
+            params.update(startTime=_stats_time(start_time), endTime=_stats_time(end_time))
+        elif start_time is not None or end_time is not None:
+            raise ValueError("Use TimeWindow.CUSTOM with start_time and end_time.")
+
+        if name is not None:
+            route = Route('GET', '/beta/stats/br/v3')
+            params.update(name=name, accountType=account_type)
+        else:
+            route = Route('GET', '/beta/stats/br/v3/{account_id}', account_id=account_id)
+        return self.request(route, params=params)
 
     def beta_get_new_display_assets(self):
         r: Route = Route('GET', '/beta/newdisplayassets')

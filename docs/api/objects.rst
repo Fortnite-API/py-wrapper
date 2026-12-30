@@ -126,6 +126,37 @@ The API has many objects that represent different parts of the Fortnite API. Bel
     :members:
 
 
+Stats V3 (beta)
+---------------
+
+.. autoclass:: fortnite_api.BrPlayerStatsV3
+    :members:
+
+.. autoclass:: fortnite_api.BrTimeWindowV3
+    :members:
+
+.. autoclass:: fortnite_api.BrBattlePassV3
+    :members:
+
+.. autoclass:: fortnite_api.BrBattleRoyaleV3
+    :members:
+
+.. autoclass:: fortnite_api.BrSummaryV3
+    :members:
+
+.. autoclass:: fortnite_api.BrStatsV3
+    :members:
+
+.. autoclass:: fortnite_api.BrInputStatsV3
+    :members:
+
+.. autoclass:: fortnite_api.BrPlaylistStatsV3
+    :members:
+
+.. autoclass:: fortnite_api.BrCalculatedStatsV3
+    :members:
+
+
 Cosmetic Objects
 ----------------
 

@@ -466,10 +466,13 @@ class TimeWindow(Enum):
         Denotes that the results should only be for the current season.
     LIFETIME
         Denotes that the results should be for the lifetime of an account.
+    CUSTOM
+        A UTC date range for Stats V3 only.
     """
 
     SEASON = 'season'
     LIFETIME = 'lifetime'
+    CUSTOM = 'custom'
 
 
 class StatsImageType(Enum):

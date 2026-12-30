@@ -16,6 +16,7 @@ Breaking Changes
 
 New Features
 ~~~~~~~~~~~~
+- Added :meth:`fortnite_api.Client.beta_fetch_br_stats_v3` and :meth:`fortnite_api.SyncClient.beta_fetch_br_stats_v3` for playlist stats, family summaries, Battle Pass history and custom UTC ranges.
 - Added :meth:`fortnite_api.Client.close` and :meth:`fortnite_api.SyncClient.close` methods to close the client's HTTP session when not using a context manager.
 
 Bug Fixes

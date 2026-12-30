@@ -58,6 +58,7 @@ from .playlist import Playlist
 from .proxies import TransformerListProxy
 from .shop import Shop
 from .stats import BrPlayerStats
+from .stats_v3 import BrPlayerStatsV3
 from .utils import MISSING, _transform_dict_for_get_request, copy_doc, remove_prefix
 
 __all__: tuple[str, ...] = (
@@ -1063,6 +1064,9 @@ class Client:
         if self.http.token is None:
             raise MissingAPIKey("An API key is required to fetch player stats.")
 
+        if time_window is TimeWindow.CUSTOM:
+            raise ValueError("Custom ranges require beta_fetch_br_stats_v3.")
+
         if name is not None and account_id is not None:
             raise ValueError("You cannot pass both a name and an ID to fetch stats.")
 
@@ -1116,6 +1120,58 @@ class Client:
         return Shop(data=data, http=self.http)
 
     # BETA METHODS
+
+    @beta_method
+    async def beta_fetch_br_stats_v3(
+        self,
+        *,
+        name: str | None = None,
+        account_id: str | None = None,
+        type: AccountType = AccountType.EPIC,
+        time_window: TimeWindow = TimeWindow.LIFETIME,
+        start_time: datetime.date | str | int | None = None,
+        end_time: datetime.date | str | int | None = None,
+        include_calculated: bool = True,
+    ) -> BrPlayerStatsV3:
+        """|coro|
+
+        Fetch :class:`~fortnite_api.BrPlayerStatsV3` with an API key and ``beta=True``.
+        V2 and V3 share a limit of 3 requests per second and 180 per minute.
+
+        Parameters
+        ----------
+        name: Optional[:class:`str`]
+            Display name. Supply exactly one of ``name`` and ``account_id``.
+        account_id: Optional[:class:`str`]
+            Epic account ID.
+        type: :class:`~fortnite_api.AccountType`
+            Account platform for name lookups. Defaults to Epic.
+        time_window: :class:`~fortnite_api.TimeWindow`
+            Lifetime (default), current season or a custom range.
+        start_time: Optional[Union[:class:`datetime.date`, :class:`str`, :class:`int`]]
+            Start of a custom range as a UTC date, YYYY-MM-DD or Unix seconds.
+        end_time: Optional[Union[:class:`datetime.date`, :class:`str`, :class:`int`]]
+            End of a custom range in the same format. Both bounds are required for custom ranges.
+        include_calculated: :class:`bool`
+            Include derived values such as K/D and win rate. Defaults to True.
+
+        Raises
+        ------
+        BetaAccessNotEnabled
+            Beta access is disabled.
+        BetaUnknownException
+            Validation or the API request failed. See ``original`` for the underlying exception.
+        """
+        data = await self.http.beta_get_br_stats_v3(
+            name=name,
+            account_id=account_id,
+            account_type=type.value,
+            time_window=time_window.value,
+            start_time=start_time,
+            end_time=end_time,
+            include_calculated=include_calculated,
+        )
+        return BrPlayerStatsV3(data=data, http=self.http)
 
     @beta_method
     async def beta_fetch_new_display_assets(self) -> list[NewDisplayAsset]:
@@ -1625,6 +1681,9 @@ class SyncClient:
         if self.http.token is None:
             raise MissingAPIKey("An API key is required to fetch player stats.")
 
+        if time_window is TimeWindow.CUSTOM:
+            raise ValueError("Custom ranges require beta_fetch_br_stats_v3.")
+
         if name is not None and account_id is not None:
             raise ValueError("You cannot pass both a name and an ID to fetch stats.")
 
@@ -1644,6 +1703,30 @@ class SyncClient:
             return BrPlayerStats(data=data, http=self.http)
 
         raise ValueError("You must pass either a name or an account_id to fetch stats.")
+
+    @copy_doc(Client.beta_fetch_br_stats_v3)
+    @beta_method
+    def beta_fetch_br_stats_v3(
+        self,
+        *,
+        name: str | None = None,
+        account_id: str | None = None,
+        type: AccountType = AccountType.EPIC,
+        time_window: TimeWindow = TimeWindow.LIFETIME,
+        start_time: datetime.date | str | int | None = None,
+        end_time: datetime.date | str | int | None = None,
+        include_calculated: bool = True,
+    ) -> BrPlayerStatsV3[SyncHTTPClient]:
+        data = self.http.beta_get_br_stats_v3(
+            name=name,
+            account_id=account_id,
+            account_type=type.value,
+            time_window=time_window.value,
+            start_time=start_time,
+            end_time=end_time,
+            include_calculated=include_calculated,
+        )
+        return BrPlayerStatsV3(data=data, http=self.http)
 
     @copy_doc(Client.beta_fetch_new_display_assets)
     @beta_method

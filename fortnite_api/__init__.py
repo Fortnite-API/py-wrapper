@@ -45,3 +45,4 @@ from .news import *
 from .playlist import *
 from .shop import *
 from .stats import *
+from .stats_v3 import *
