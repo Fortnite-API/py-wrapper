@@ -22,13 +22,13 @@ To install the Fortnite-API Python library, you can use pip. Run the following c
    py -3 -m pip install fortnite-api
 
 
-To install the latest development version of the library, you can use the following command:
+To set up a development checkout with `uv <https://docs.astral.sh/uv/>`_:
 
 .. code-block:: bash
 
    git clone https://github.com/Fortnite-API/py-wrapper
    cd py-wrapper
-   python3 -m pip install .
+   uv sync --locked
 
 Optional Dependencies
 ---------------------

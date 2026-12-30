@@ -28,7 +28,7 @@ jobs:
         with:
           enable-cache: true
       - name: Install dependencies
-        run: uv sync
+        run: uv sync --locked --no-dev
       - name: Build distributions
         run: uv build
       - name: Publish distributions

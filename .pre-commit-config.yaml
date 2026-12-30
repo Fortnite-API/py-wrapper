@@ -1,14 +1,19 @@
-# Black formatter pre commit hook
 repos:
-  - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.16.8
+  - repo: local
     hooks:
-      # Run the linter.
       - id: ruff-check
-        args: [ --fix ]
-      # Run the formatter.
+        name: Ruff lint
+        entry: uv run --locked ruff check --fix
+        language: system
+        types_or: [python, pyi, jupyter]
       - id: ruff-format
-  - repo: https://github.com/RobertCraigie/pyright-python
-    rev: v1.1.414
-    hooks:
-    - id: pyright
+        name: Ruff format
+        entry: uv run --locked ruff format
+        language: system
+        types_or: [python, pyi, jupyter]
+      - id: pyright
+        name: Pyright
+        entry: uv run --locked pyright
+        language: system
+        types_or: [python, pyi]
+        pass_filenames: false

@@ -23,14 +23,6 @@ python3 -m pip install fortnite-api
 py -3 -m pip install fortnite-api
 ```
 
-To install the developer version, you can use the following command:
-
-```sh
-git clone https://github.com/Fortnite-API/py-wrapper
-cd py-wrapper
-python3 -m pip install .
-```
-
 ### Optional Dependencies
 
 - `speed`: An optional dependency that installs [`orjson`](https://github.com/ijl/orjson) for faster JSON serialization and deserialization.
@@ -115,7 +107,28 @@ More examples can be found in the `examples/` directory of the repository.
 
 ## Contribute
 
-Every type of contribution is appreciated.
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then set up the development environment.
+
+```sh
+git clone https://github.com/Fortnite-API/py-wrapper
+cd py-wrapper
+uv sync --locked
+uv run pre-commit install
+```
+
+The default `dev` group includes `lint` and `tests`. Documentation dependencies are in a separate `docs` group.
+Run checks from the repository root.
+
+```sh
+uv run ruff check .
+uv run ruff format --check .
+uv run pyright
+uv run pytest
+```
+
+Live tests require network access. Set `TEST_API_KEY` in your environment or a local `.env` file for authenticated tests.
+When changing dependencies, update `uv.lock` with `uv lock` and include it with `pyproject.toml`.
+See the [documentation guide](docs/README.md) for Sphinx commands.
 
 ## Licenses
 

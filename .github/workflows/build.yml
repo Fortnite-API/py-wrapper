@@ -23,11 +23,11 @@ jobs:
         with:
           enable-cache: true
       - name: Install dependencies
-        run: uv sync --extra docs
+        run: uv sync --locked --no-dev --group docs
       - name: Build documentation
         run: |
           cd docs
-          uv run sphinx-build -b html -j auto -a -n -T -W --keep-going . _build/html
+          uv run --no-sync sphinx-build -b html -j auto -a -n -T -W --keep-going . _build/html
   dist:
     runs-on: ubuntu-latest
     steps:
@@ -41,6 +41,6 @@ jobs:
         with:
           enable-cache: true
       - name: Install dependencies
-        run: uv sync
+        run: uv sync --locked --no-dev
       - name: Build distributions
         run: uv build

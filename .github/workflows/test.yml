@@ -31,9 +31,7 @@ jobs:
         uses: astral-sh/setup-uv@v8.2.0
         with:
           enable-cache: true
-      - name: Install Dependencies and Package
-        run: uv sync --extra tests
       - name: Run Pytest Checks
         env:
           TEST_API_KEY: ${{ secrets.TEST_API_KEY }}
-        run: uv run pytest --cov=fortnite_api --import-mode=importlib -vs tests/
+        run: uv run --locked --no-dev --group tests pytest --cov=fortnite_api --import-mode=importlib -vs tests/
