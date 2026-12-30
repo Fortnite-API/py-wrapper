@@ -39,6 +39,8 @@ extensions = [
     'opt_in',
 ]
 
+# sphinxcontrib-trio registers class-based function and method documenters.
+autodoc_use_legacy_class_based = True
 autodoc_member_order = 'bysource'
 autodoc_typehints = 'none'
 
