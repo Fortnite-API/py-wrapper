@@ -95,7 +95,7 @@ def validate_cosmetic_br(cosmetic: fortnite_api.CosmeticBr[Any]):
         for option in options:
             assert isinstance(option, fortnite_api.CosmeticBrVariantOption)
             assert option.tag
-            assert isinstance(option.image, fortnite_api.Asset)
+            assert option.image is None or isinstance(option.image, fortnite_api.Asset)
 
     assert isinstance(cosmetic.built_in_emote_ids, list)
     assert isinstance(cosmetic.search_tags, list)

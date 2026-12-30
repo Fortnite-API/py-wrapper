@@ -162,43 +162,43 @@ class NewCosmetics(ReconstructAble[dict[str, Any], HTTPClientT]):
         self.br: NewCosmetic[CosmeticBr[HTTPClientT]] = self._parse_new_cosmetic(
             cosmetic_type=CosmeticCategory.BR,
             internal_key="br",
-            cosmetic_class=CosmeticBr,
+            cosmetic_class=CosmeticBr[HTTPClientT],
         )
 
         self.tracks: NewCosmetic[CosmeticTrack[HTTPClientT]] = self._parse_new_cosmetic(
             cosmetic_type=CosmeticCategory.TRACKS,
             internal_key="tracks",
-            cosmetic_class=CosmeticTrack,
+            cosmetic_class=CosmeticTrack[HTTPClientT],
         )
 
         self.instruments: NewCosmetic[CosmeticInstrument[HTTPClientT]] = self._parse_new_cosmetic(
             cosmetic_type=CosmeticCategory.INSTRUMENTS,
             internal_key="instruments",
-            cosmetic_class=CosmeticInstrument,
+            cosmetic_class=CosmeticInstrument[HTTPClientT],
         )
 
         self.cars: NewCosmetic[CosmeticCar[HTTPClientT]] = self._parse_new_cosmetic(
             cosmetic_type=CosmeticCategory.CARS,
             internal_key="cars",
-            cosmetic_class=CosmeticCar,
+            cosmetic_class=CosmeticCar[HTTPClientT],
         )
 
         self.lego: NewCosmetic[VariantLego[HTTPClientT]] = self._parse_new_cosmetic(
             cosmetic_type=CosmeticCategory.LEGO,
             internal_key="lego",
-            cosmetic_class=VariantLego,
+            cosmetic_class=VariantLego[HTTPClientT],
         )
 
         self.lego_kits: NewCosmetic[CosmeticLegoKit[HTTPClientT]] = self._parse_new_cosmetic(
             cosmetic_type=CosmeticCategory.LEGO_KITS,
             internal_key="legoKits",
-            cosmetic_class=CosmeticLegoKit,
+            cosmetic_class=CosmeticLegoKit[HTTPClientT],
         )
 
         self.beans: NewCosmetic[VariantBean[HTTPClientT]] = self._parse_new_cosmetic(
             cosmetic_type=CosmeticCategory.BEANS,
             internal_key="beans",
-            cosmetic_class=VariantBean,
+            cosmetic_class=VariantBean[HTTPClientT],
         )
 
     def _parse_new_cosmetic(

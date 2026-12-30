@@ -31,6 +31,7 @@ from typing import Any, ParamSpec, TypeAlias, TypeVar
 import pytest
 
 import fortnite_api
+from fortnite_api.http import HTTPClient
 
 from ..client.test_client_hybrid import ClientHybrid
 from ..conftest import TEST_COSMETIC_ID, TEST_INVALID_COSMETIC_ID
@@ -50,6 +51,17 @@ AnyCosmetic: TypeAlias = fortnite_api.Cosmetic[Any, Any]
 CoroFunc = Callable[P, Coroutine[Any, Any, T]]
 
 log = logging.getLogger(__name__)
+
+
+def test_variant_option_image(mock_async_http: HTTPClient) -> None:
+    data = {'tag': 'Stage4', 'name': 'CARTOON DEFAULT'}
+    option = fortnite_api.CosmeticBrVariantOption(data=data, http=mock_async_http)
+    assert option.image is None
+
+    url = 'https://example.com/variant.png'
+    option = fortnite_api.CosmeticBrVariantOption(data={**data, 'image': url}, http=mock_async_http)
+    assert isinstance(option.image, fortnite_api.Asset)
+    assert option.image.url == url
 
 
 @pytest.mark.asyncio

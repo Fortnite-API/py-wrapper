@@ -134,8 +134,8 @@ class CosmeticBrVariantOption(ReconstructAble[dict[str, Any], HTTPClientT]):
         The option's name.
     unlock_requirements: Optional[:class:`str`]
         The unlock requirements of the variant option, if available.
-    image: :class:`fortnite_api.Asset`
-        The image of the variant option.
+    image: Optional[:class:`fortnite_api.Asset`]
+        The image of the variant option, if available.
     """
 
     __slots__: tuple[str, ...] = ('tag', 'name', 'unlock_requirements', 'image')
@@ -146,7 +146,8 @@ class CosmeticBrVariantOption(ReconstructAble[dict[str, Any], HTTPClientT]):
         self.tag: str = data['tag']
         self.name: str | None = data.get('name')
         self.unlock_requirements: str | None = data.get('unlockRequirements')
-        self.image: Asset[HTTPClientT] = Asset(http=http, url=data['image'])
+        image = data.get('image')
+        self.image: Asset[HTTPClientT] | None = Asset(http=http, url=image) if image else None
 
 
 @simple_repr
